@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640"><defs>
+<linearGradient id="hood" x1=".2" y1="0" x2=".85" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#8ac5ff"/><stop offset=".5" stop-color="#4e8ff4"/><stop offset="1" stop-color="#3469cf"/></linearGradient>
+<linearGradient id="hair" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffffff"/><stop offset=".62" stop-color="#eef5ff"/><stop offset="1" stop-color="#b9ccef"/></linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff6f0"/><stop offset="1" stop-color="#ffe4dd"/></linearGradient>
+<linearGradient id="eye" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#244596"/><stop offset=".5" stop-color="#4c95e6"/><stop offset="1" stop-color="#8ae4fa"/></linearGradient>
+<linearGradient id="keybase" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#b2c5ed"/></linearGradient>
+<radialGradient id="cheek"><stop stop-color="#f7a4b3" stop-opacity=".67"/><stop offset="1" stop-color="#f7a4b3" stop-opacity="0"/></radialGradient>
+</defs><g transform="translate(640 0) scale(-1 1)" stroke="#345992" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M201 442Q218 432 239 446L262 467Q264 478 247 489Q225 495 215 480L202 469Q197 454 201 442Z" fill="url(#hood)"/>
+<path d="M239 460Q250 458 262 470L264 481Q257 491 244 492L232 481Z" fill="#f2f9ff" stroke="#8db7e6" stroke-width="3"/>
+<path d="M256 468Q267 457 278 465L291 477Q298 486 288 493Q284 495 279 492Q273 498 267 493Q259 497 253 492L246 482Q245 475 256 468Z" fill="url(#skin)" stroke="#b88991" stroke-width="3"/>
+<path d="M269 477l10 13M279 474l10 11" stroke="#dbadb0" stroke-width="2" fill="none"/></g></svg>

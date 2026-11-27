@@ -1,0 +1,23 @@
+{
+  "id": "deepseek-chan",
+  "name": "Deepseek Chan · 小鲸",
+  "width": 640,
+  "height": 640,
+  "layers": {
+    "tail": "tail.png",
+    "body": "body.png",
+    "face": "face.png",
+    "blink": "blink.png",
+    "happy": "happy.png",
+    "keyboard": "keyboard.png",
+    "leftUp": "left-up.png",
+    "leftDown": "left-down.png",
+    "rightUp": "right-up.png",
+    "rightDown": "right-down.png"
+  },
+  "artwork": {
+    "source": "User-provided Deepseek Chan reference sheet",
+    "sha256": "072dc90182c15f8bd56957aa0debc825b995b315a1d270a13413c18812a6871f",
+    "license": "Reference artwork retains its original ownership; excluded from project MIT license."
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "referenceSha256": "072dc90182c15f8bd56957aa0debc825b995b315a1d270a13413c18812a6871f",
+  "size": [
+    640,
+    640
+  ],
+  "frontSheetTransform": [
+    1.2134831460674158,
+    81.87640449438202,
+    -127.11235955056182
+  ],
+  "layers": {
+    "body": {
+      "bbox": [
+        111,
+        27,
+        528,
+        567
+      ],
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    "tail": {
+      "bbox": null,
+      "alphaRange": [
+        0,
+        0
+      ]
+    },
+    "face": {
+      "bbox": [
+        230,
+        243,
+        412,
+        330
+      ],
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    "happy": {
+      "bbox": [
+        230,
+        243,
+        412,
+        330
+      ],
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    "blink": {
+      "bbox": [
+        230,
+        243,
+        412,
+        330
+      ],
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    "keyboard": {
+      "bbox": [
+        190,
+        448,
+        452,
+        504
+      ],
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    "left-up": {
+      "bbox": [
+        207,
+        351,
+        274,
+        475
+      ],
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    "left-down": {
+      "bbox": [
+        207,
+        351,
+        274,
+        492
+      ],
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    "right-up": {
+      "bbox": [
+        380,
+        351,
+        446,
+        475
+      ],
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    "right-down": {
+      "bbox": [
+        380,
+        351,
+        446,
+        492
+      ],
+      "alphaRange": [
+        0,
+        255
+      ]
+    }
+  },
+  "poses": [
+    "front",
+    "side",
+    "back",
+    "singing"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "deepseek-whale-girl",
+  "name": "小鲸 · 鲸鱼娘",
+  "version": "1.0.0",
+  "width": 640,
+  "height": 640,
+  "author": "WhaleGirl project",
+  "description": "DeepSeek 蓝白鲸鱼主题的原创同人桌宠。非官方产品。",
+  "layers": {
+    "body": "body.png",
+    "face": "face.png",
+    "blink": "blink.png",
+    "happy": "happy.png",
+    "keyboard": "keyboard.png",
+    "leftUp": "left-up.png",
+    "leftDown": "left-down.png",
+    "rightUp": "right-up.png",
+    "rightDown": "right-down.png",
+    "tail": "tail.png"
+  }
+}

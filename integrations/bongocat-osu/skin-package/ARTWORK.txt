@@ -1,0 +1,5 @@
+Deepseek Chan reference artwork supplied by the user.
+Visible sheet credit: @namemily2050; authorship not independently verified.
+Processing: connected-background removal, pose extraction, expression compositing, anchored arm deformation.
+Reference and derived character PNGs retain original ownership and are not relicensed under MIT.
+Project code and new keyboard SVG are MIT licensed. No image-generation service was used.

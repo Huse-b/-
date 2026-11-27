@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 MNCC
+Copyright (c) 2026 WhaleGirl contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +19,13 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+This license applies to this project's original source code, the legacy
+skins/whale-girl illustrations, and the new keyboard SVG geometry. It does not
+apply to the user-provided Deepseek Chan reference illustration in references/
+or its derived character PNGs, icon and previews in skins/deepseek-chan/ and
+distribution archives; those retain their original ownership. See SOURCES.md
+and skins/deepseek-chan/ARTWORK.txt for provenance. It grants no trademark rights
+or rights to third-party brands. Upstream repositories referenced by
+compatibility documentation retain their own copyrights and licenses; no
+upstream desktop runtime is bundled here.

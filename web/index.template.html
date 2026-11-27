@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7fb">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src data:; connect-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Deepseek Chan · 小鲸 — 键盘桌宠</title>
+<style>/* INLINE_CSS */</style>
+</head>
+<body data-theme="morning">
+<div class="page">
+<header class="topbar">
+ <a class="brand" href="#home" aria-label="Deepseek Chan · 小鲸首页"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 16c2-5 9-8 15-3 3 2 5 1 6-1 1 5-1 8-5 10-6 5-16 2-16-6Z" fill="currentColor"/><path d="M24 13c-1-5 2-7 5-6 0 4-2 6-5 6Z" fill="currentColor"/><circle cx="10" cy="16" r="1.2" fill="#fff"/><path d="m12 9-1-4m4 4 2-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><b>Deepseek Chan</b><span class="brand-divider"></span><span class="brand-subtitle">小鲸 · 键盘小伙伴</span></a>
+ <a class="source-link" href="https://github.com/ayangweb/BongoCat" target="_blank" rel="noopener noreferrer">GitHub 参考项目 <span aria-hidden="true">↗</span></a>
+</header>
+<main id="home">
+ <section class="intro">
+  <div><span class="eyebrow"><i></i> A LITTLE COMPANY, EVERY KEYSTROKE</span><h1>Deepseek Chan，<span>和你一起敲出灵感。</span></h1><p>蓝色渐变长发，鲸鱼女仆装。把日常敲成一点点小浪花。</p></div>
+  <a class="download" href="WhaleGirl-Windows.zip" download><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Windows 便携版<span>解压即用</span></a>
+ </section>
+ <div class="workspace">
+ <section class="pet-panel" aria-label="Deepseek Chan 角色动作预览">
+  <div class="panel-top"><span class="live"><i></i> <span id="pet-status" role="status" aria-live="polite">已经准备好 · 等你敲键盘</span></span><span class="preview-mark">动作预览</span></div>
+  <div class="pet-stage" data-gallery-mode="live">
+   <div class="sea-circle circle-one"></div><div class="sea-circle circle-two"></div>
+   <span class="stage-caption">DEEP BLUE, LITTLE WAVES</span>
+   <span class="sparkle s-one">✧</span><span class="sparkle s-two">✦</span><span class="sparkle s-three">✧</span>
+   <div class="ground"></div>
+   <div class="pet" data-pet data-state="idle">
+    <div id="speech" class="speech" aria-hidden="true">慢慢来，小鲸一直都在。</div>
+    <button id="pet-greet" class="pet-touch" aria-label="摸摸 Deepseek Chan，打个招呼">
+     <img data-asset="tail" class="tail-layer" src="ASSET:tail" alt="">
+     <img data-asset="body" src="ASSET:body" alt="蓝色长发、女仆装与鲸鱼主题的角色">
+     <img data-asset="face" data-face data-expression="face" src="ASSET:face" alt="">
+     <img data-asset="keyboard" src="ASSET:keyboard" alt="">
+     <img data-asset="left-up" data-hand="left" data-down="false" src="ASSET:left-up" alt="">
+     <img data-asset="right-up" data-hand="right" data-down="false" src="ASSET:right-up" alt="">
+    </button>
+    <div id="effects" aria-hidden="true"></div>
+   </div>
+   <img id="pose-gallery-image" class="pose-gallery-image" src="EXTRA:front" alt="" hidden>
+    <div class="hidden-assets" hidden><img data-asset="blink" src="ASSET:blink" alt=""><img data-asset="happy" src="ASSET:happy" alt=""><img data-asset="left-down" src="ASSET:left-down" alt=""><img data-asset="right-down" src="ASSET:right-down" alt=""><img data-gallery-asset="front" src="EXTRA:front" alt=""><img data-gallery-asset="side" src="EXTRA:side" alt=""><img data-gallery-asset="back" src="EXTRA:back" alt=""><img data-gallery-asset="singing" src="EXTRA:singing" alt=""><img data-gallery-asset="hd-front" src="HD:front-keyboard-partner" alt=""><img data-gallery-asset="hd-smile" src="HD:front-smile" alt=""></div>
+   <div class="stage-bottom"><span class="tiny-whale">～</span> 蓝色女仆鲸鱼主题 <span class="dot">·</span> 参考姿势可随时返回实时</div>
+  </div>
+  <div class="pose-gallery" aria-label="角色参考姿势">
+    <div class="pose-gallery-heading"><strong>角色姿势</strong><small id="pose-mode-label">实时陪伴 · 跟随键盘</small></div>
+    <div class="pose-options" role="group" aria-label="选择显示姿势">
+     <button type="button" data-pose-choice="live" aria-controls="pose-gallery-image" aria-pressed="true">实时</button><button type="button" data-pose-choice="front" aria-controls="pose-gallery-image" aria-pressed="false">正面</button><button type="button" data-pose-choice="side" aria-controls="pose-gallery-image" aria-pressed="false">侧面</button><button type="button" data-pose-choice="back" aria-controls="pose-gallery-image" aria-pressed="false">背面</button><button type="button" data-pose-choice="singing" aria-controls="pose-gallery-image" aria-pressed="false">唱歌</button><button type="button" data-pose-choice="hd-front" aria-controls="pose-gallery-image" aria-pressed="false">高清正面</button><button type="button" data-pose-choice="hd-smile" aria-controls="pose-gallery-image" aria-pressed="false">高清笑脸</button>
+    </div>
+   </div>
+   <div class="pet-toolbar"><button class="button primary" id="demo" aria-pressed="false">播放敲键盘演示</button><button class="button secondary" id="pause" aria-pressed="false">暂停跟随</button><span class="toolbar-hint">也可以直接按键试试 <kbd>↵</kbd></span></div>
+ </section>
+ <aside class="settings" aria-label="预览控制">
+  <div class="profile"><div class="profile-avatar"><img src="ASSET:preview" alt=""></div><div><div class="profile-top"><h2>Deepseek Chan · 小鲸</h2><span>WHALE MAID</span></div><p>蓝发女仆鲸鱼娘 / 键盘桌面伙伴</p></div><span class="heart" aria-hidden="true">♡</span></div>
+  <div class="stats"><div><span class="stat-label">本次敲击</span><strong id="key-count">0</strong><small>次小小的浪花</small></div><div><span class="stat-label">敲击节奏</span><div class="speed-number"><strong id="key-speed">0</strong><span>次 / 分</span></div><div class="meter"><i id="speed-fill"></i></div><small>按最近 10 秒折算</small></div></div>
+  <div class="setting-section"><h3>陪伴小设置 <span>PREVIEW</span></h3>
+   <div class="setting-row"><div><b>水花泡泡</b><small>空格、回车，冒个小泡泡</small></div><button class="switch" id="fx-toggle" aria-label="水花泡泡" aria-pressed="true"><i></i></button></div>
+   <div class="setting-row"><div><b>轻轻的按键声</b><small>小小声地，回应每次敲击</small></div><button class="switch" id="sound-toggle" aria-label="按键声音" aria-pressed="false"><i></i></button></div>
+   <div class="size-head"><label for="pet-size">预览大小</label><output id="size-label" for="pet-size">100%</output></div><input id="pet-size" type="range" min="75" max="110" step="5" value="100" aria-label="预览大小">
+  </div>
+  <div class="setting-section theme-section"><h3>一小片海 <span>SCENE</span></h3><div class="theme-options"><button data-theme="morning" aria-pressed="true"><i class="swatch-morning"></i>晴昼</button><button data-theme="dusk" aria-pressed="false"><i class="swatch-dusk"></i>暮色</button><button data-theme="night" aria-pressed="false"><i class="swatch-night"></i>深海</button></div></div>
+  <div class="privacy-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6l-8-3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m8 12 3 3 5-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><p>只跟随动作，不记录输入内容。<br>桌面版离线运行，无需账号。</p></div>
+ </aside>
+ </div>
+ <section class="typing-card" aria-label="键盘体验区"><div class="typing-main"><div class="typing-heading"><h2><span aria-hidden="true">⌨</span> 随手敲几句，和小鲸一起试试</h2><button id="clear">清空</button></div><label class="sr-only" for="typing-area">键盘体验区</label><textarea id="typing-area" rows="2" placeholder="今天也想写一点喜欢的东西……" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea><div class="input-note"><span class="input-dot"></span>此页只响应当前页面按键；Windows 桌宠可跟随其他软件中的敲击。</div></div><div class="quick-keys"><span>点一下也可以</span><div><button data-key="KeyF" aria-label="模拟左手 F 键"><kbd>F</kbd><small>左手</small></button><button data-key="KeyJ" aria-label="模拟右手 J 键"><kbd>J</kbd><small>右手</small></button><button data-key="Space" aria-label="模拟空格"><kbd>␣</kbd><small>泡泡</small></button><button data-key="Enter" aria-label="模拟回车"><kbd>↵</kbd><small>开心</small></button></div></div></section>
+ <section class="desktop-guide" id="desktop-guide"><div><span class="guide-number">01</span><div><h3>让她住进桌角</h3><p>下载便携包，完整解压，双击 WhaleGirl.exe。</p></div></div><div><span class="guide-number">02</span><div><h3>你写作，她敲键盘</h3><p>拖动调整位置；在任何软件输入，都有回应。</p></div></div><div><span class="guide-number">03</span><div><h3>随时安静地陪伴</h3><p>右键桌宠或托盘可暂停、缩放、穿透或退出。</p></div></div></section>
+</main>
+<footer><span>Deepseek Chan · 小鲸 <span class="footer-separator">/</span> 根据用户提供的设定图制作，非官方产品。</span><a href="https://github.com/ayangweb/BongoCat" target="_blank" rel="noopener noreferrer">交互参考 BongoCat ↗</a></footer>
+</div>
+<script>/* INLINE_JS */</script>
+</body>
+</html>
