@@ -4,6 +4,13 @@ Windows 10 / 11 透明桌面陪伴程序。当前默认形象按用户提供的 
 
 ## 直接使用
 
+### 下载成品
+
+- [Windows 便携桌宠（完整 ZIP）](downloads/WhaleGirl-Windows.zip)：下载后完整解压，运行其中的 `WhaleGirl.exe`。
+- [离线互动预览（HTML）](downloads/WhaleGirl-preview.html)：手机或电脑浏览器均可直接打开，无需安装。
+
+Windows 便携包内含程序和两套皮肤素材；请完整解压，不要只复制 EXE。
+
 1. 将 `WhaleGirl-Windows.zip` **完整解压**到一个文件夹，双击其中的 `WhaleGirl.exe`。
 2. 首次启动使用新版 Deepseek Chan 皮肤，出现在主屏右下角，通知区域有托盘图标。
 3. 在记事本、浏览器或编辑器输入：左侧字母驱动左手，右侧字母驱动右手，空格双手敲击并冒泡泡，回车双手敲击并露出笑脸。静置会呼吸和眨眼。
