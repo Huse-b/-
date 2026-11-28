@@ -29,7 +29,9 @@ namespace WhaleGirl
         private ToolStripMenuItem opacityItem;
         private ToolStripMenuItem topmostItem;
         private ToolStripMenuItem effectsItem;
+        private ToolStripMenuItem livelyItem;
         private ToolStripMenuItem soundItem;
+        private ToolStripMenuItem volumeItem;
         private ToolStripMenuItem skinsItem;
         private SoundFeedback sound;
         private string startupWarning;
@@ -219,14 +221,21 @@ namespace WhaleGirl
             dragCursor = Cursor.Position;
             dragWindow = Location;
             Capture = true;
+            BeginDrag(clock.Elapsed.TotalMilliseconds);
         }
 
         protected override void OnMouseMove(MouseEventArgs e)
         {
             base.OnMouseMove(e);
-            if (!dragging) return;
+            if (!dragging)
+            {
+                RespondToHover(Cursor.Position, clock.Elapsed.TotalMilliseconds);
+                return;
+            }
             Point cursor = Cursor.Position;
+            Point previous = Location;
             Location = new Point(dragWindow.X + cursor.X - dragCursor.X, dragWindow.Y + cursor.Y - dragCursor.Y);
+            DragMoved(previous, Location);
         }
 
         protected override void OnMouseUp(MouseEventArgs e)
@@ -253,6 +262,7 @@ namespace WhaleGirl
         {
             dragging = false;
             Capture = false;
+            EndDrag(clock.Elapsed.TotalMilliseconds);
             NormalizePosition(false);
             SaveSettings(false);
         }
@@ -376,6 +386,8 @@ namespace WhaleGirl
                 ContextMenuStrip = null;
                 if (trayMenu != null) { trayMenu.Dispose(); trayMenu = null; }
                 if (sound != null) { sound.Dispose(); sound = null; }
+                if (emoteFont != null) { emoteFont.Dispose(); emoteFont = null; }
+                if (spriteBuffer != null) { spriteBuffer.Dispose(); spriteBuffer = null; }
                 if (surface != null) { surface.Dispose(); surface = null; }
                 if (skin != null) { skin.Dispose(); skin = null; }
                 if (trayIcon != null) { trayIcon.Dispose(); trayIcon = null; }

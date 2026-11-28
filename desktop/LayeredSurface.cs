@@ -49,10 +49,13 @@ namespace WhaleGirl
                 // 32bpp pixels are BGRA premultiplied; width*4 is already DWORD aligned.
                 bitmap = new Bitmap(pixelSize, pixelSize, checked(pixelSize * 4), PixelFormat.Format32bppPArgb, bits);
                 graphics = System.Drawing.Graphics.FromImage(bitmap);
-                graphics.SmoothingMode = SmoothingMode.AntiAlias;
-                graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
-                graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
-                graphics.CompositingQuality = CompositingQuality.HighQuality;
+                // Per-frame compositing uses the fast GDI+ path. The "HighQuality" modes
+                // force a software path for every layer on every frame, which cost a full
+                // CPU core at 30 fps; quality lives in the one-time downscale (Skin.GetScaled).
+                graphics.CompositingQuality = CompositingQuality.HighSpeed;
+                graphics.SmoothingMode = SmoothingMode.HighSpeed;
+                graphics.InterpolationMode = InterpolationMode.Bilinear;
+                graphics.PixelOffsetMode = PixelOffsetMode.None;
             }
             catch
             {
@@ -68,8 +71,13 @@ namespace WhaleGirl
             graphics.CompositingMode = CompositingMode.SourceCopy;
             graphics.Clear(Color.Transparent);
             graphics.CompositingMode = CompositingMode.SourceOver;
-            float scale = PixelSize / (float)Skin.CanvasSize;
-            graphics.ScaleTransform(scale, scale);
+            // Re-asserted every frame: this is the only ordering verified to keep GDI+ on
+            // its fast path (a transformed draw or a "HighQuality" mode costs a full CPU core).
+            graphics.CompositingQuality = CompositingQuality.HighSpeed;
+            graphics.SmoothingMode = SmoothingMode.HighSpeed;
+            graphics.InterpolationMode = InterpolationMode.Bilinear;
+            graphics.PixelOffsetMode = PixelOffsetMode.None;
+            // Device pixels from here on; PetForm maps canvas units itself.
         }
 
         internal void Present(IntPtr window, Point position, int opacityPercent)

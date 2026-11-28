@@ -9,6 +9,9 @@ namespace WhaleGirl
     {
         internal const string DefaultSkinDirectory = "deepseek-chan";
         internal const string CompatibleSkinDirectory = "whale-girl";
+        internal const int LowVolume = 35;
+        internal const int MediumVolume = 70;
+        internal const int HighVolume = 100;
 
         public int DisplaySize { get; set; }
         public int OpacityPercent { get; set; }
@@ -16,7 +19,9 @@ namespace WhaleGirl
         public bool FollowEnabled { get; set; }
         public bool ClickThrough { get; set; }
         public bool EffectsEnabled { get; set; }
+        public bool LivelyEnabled { get; set; }
         public bool SoundEnabled { get; set; }
+        public int VolumePercent { get; set; }
         public string SkinDirectory { get; set; }
         public int X { get; set; }
         public int Y { get; set; }
@@ -30,7 +35,9 @@ namespace WhaleGirl
             AlwaysOnTop = true;
             FollowEnabled = true;
             EffectsEnabled = true;
+            LivelyEnabled = true;
             SoundEnabled = false;
+            VolumePercent = PetSettings.MediumVolume;
             SkinDirectory = DefaultSkinDirectory;
         }
 
@@ -65,6 +72,9 @@ namespace WhaleGirl
         {
             if (DisplaySize != 240 && DisplaySize != 320 && DisplaySize != 400) DisplaySize = 320;
             if (OpacityPercent != 65 && OpacityPercent != 85 && OpacityPercent != 100) OpacityPercent = 100;
+            // Older settings files have no volume; anything unknown falls back to the middle level.
+            if (VolumePercent != LowVolume && VolumePercent != MediumVolume && VolumePercent != HighVolume)
+                VolumePercent = MediumVolume;
             if (!SkinLoader.IsDirectoryName(SkinDirectory)) SkinDirectory = DefaultSkinDirectory;
             if (X < -1000000 || X > 1000000 || Y < -1000000 || Y > 1000000) HasPosition = false;
         }

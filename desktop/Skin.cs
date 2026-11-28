@@ -30,6 +30,7 @@ namespace WhaleGirl
         internal readonly string DirectoryName;
         internal readonly string Name;
         private readonly Dictionary<string, Bitmap> images = new Dictionary<string, Bitmap>(StringComparer.Ordinal);
+        private readonly Dictionary<int, Dictionary<string, Bitmap>> scaledCopies = new Dictionary<int, Dictionary<string, Bitmap>>();
 
         internal Skin(string directoryName, string name)
         {
@@ -40,10 +41,47 @@ namespace WhaleGirl
         internal Bitmap this[string key] { get { return images[key]; } }
         internal void Add(string key, Bitmap image) { images.Add(key, image); }
 
+        // High-quality downscaling is done once per output size, not on every frame.
+        internal Dictionary<string, Bitmap> GetScaled(int pixelSize)
+        {
+            Dictionary<string, Bitmap> copy;
+            if (scaledCopies.TryGetValue(pixelSize, out copy)) return copy;
+            if (pixelSize < 1 || pixelSize > 2048) throw new ArgumentOutOfRangeException("pixelSize");
+            copy = new Dictionary<string, Bitmap>(StringComparer.Ordinal);
+            try
+            {
+                foreach (KeyValuePair<string, Bitmap> entry in images)
+                {
+                    Bitmap target = new Bitmap(pixelSize, pixelSize, PixelFormat.Format32bppPArgb);
+                    copy.Add(entry.Key, target);
+                    // Same settings as the old per-frame draw, so the pixels are unchanged.
+                    using (Graphics graphics = Graphics.FromImage(target))
+                    {
+                        graphics.CompositingMode = CompositingMode.SourceCopy;
+                        graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                        graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
+                        graphics.CompositingQuality = CompositingQuality.HighQuality;
+                        graphics.DrawImage(entry.Value, new Rectangle(0, 0, pixelSize, pixelSize),
+                            0, 0, Skin.CanvasSize, Skin.CanvasSize, GraphicsUnit.Pixel);
+                    }
+                }
+            }
+            catch
+            {
+                foreach (Bitmap image in copy.Values) image.Dispose();
+                throw;
+            }
+            scaledCopies.Add(pixelSize, copy);
+            return copy;
+        }
+
         public void Dispose()
         {
             foreach (Bitmap image in images.Values) image.Dispose();
             images.Clear();
+            foreach (Dictionary<string, Bitmap> copy in scaledCopies.Values)
+                foreach (Bitmap image in copy.Values) image.Dispose();
+            scaledCopies.Clear();
         }
     }
 

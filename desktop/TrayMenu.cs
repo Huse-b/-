@@ -58,7 +58,32 @@ namespace WhaleGirl
                 RefreshMenuChecks();
                 SaveSettings(false);
             });
+            livelyItem = AddMenuAction(trayMenu.Items, "主动表现（目光 / 打盹 / 惯性）", delegate
+            {
+                settings.LivelyEnabled = !settings.LivelyEnabled;
+                if (!settings.LivelyEnabled)
+                {
+                    gazeX = gazeY = 0f;
+                    happyUntil = 0;
+                }
+                RefreshMenuChecks();
+                SaveSettings(false);
+            });
             soundItem = AddMenuAction(trayMenu.Items, "声音（默认关闭）", ToggleSound);
+            volumeItem = new ToolStripMenuItem("音量");
+            foreach (int percent in new int[] { PetSettings.LowVolume, PetSettings.MediumVolume, PetSettings.HighVolume })
+            {
+                ToolStripMenuItem item = new ToolStripMenuItem(percent == PetSettings.LowVolume ? "小"
+                    : percent == PetSettings.MediumVolume ? "中" : "大");
+                item.Tag = percent;
+                item.Click += delegate(object sender, EventArgs e)
+                {
+                    int value = (int)((ToolStripMenuItem)sender).Tag;
+                    RunUiAction(delegate { SetVolumePercent(value); });
+                };
+                volumeItem.DropDownItems.Add(item);
+            }
+            trayMenu.Items.Add(volumeItem);
             skinsItem = new ToolStripMenuItem("更换皮肤");
             trayMenu.Items.Add(skinsItem);
             trayMenu.Items.Add(new ToolStripSeparator());
@@ -96,7 +121,14 @@ namespace WhaleGirl
             clickThroughItem.Checked = settings.ClickThrough;
             topmostItem.Checked = settings.AlwaysOnTop;
             effectsItem.Checked = settings.EffectsEnabled;
+            if (livelyItem != null) livelyItem.Checked = settings.LivelyEnabled;
             soundItem.Checked = settings.SoundEnabled;
+            if (volumeItem != null)
+            {
+                volumeItem.Enabled = settings.SoundEnabled;
+                foreach (ToolStripMenuItem item in volumeItem.DropDownItems)
+                    item.Checked = (int)item.Tag == settings.VolumePercent;
+            }
             foreach (ToolStripMenuItem item in sizeItem.DropDownItems)
                 item.Checked = (int)item.Tag == settings.DisplaySize;
             foreach (ToolStripMenuItem item in opacityItem.DropDownItems)
@@ -150,6 +182,7 @@ namespace WhaleGirl
             keyboard.Enabled = settings.FollowEnabled;
             keyboard.Consume();
             leftUntil = rightUntil = happyUntil = 0;
+            lastInputTime = clock.Elapsed.TotalMilliseconds;
             particles.Clear();
             RefreshMenuChecks();
             SaveSettings(false);
@@ -225,9 +258,24 @@ namespace WhaleGirl
 
         private void ToggleSound()
         {
-            if (!settings.SoundEnabled && sound == null) sound = new SoundFeedback();
             settings.SoundEnabled = !settings.SoundEnabled;
-            if (!settings.SoundEnabled && sound != null) sound.Stop();
+            // Audible confirmation only when switching on; switching off must be silent.
+            if (settings.SoundEnabled) PlayCue(SoundFeedback.Cue.Happy);
+            RefreshMenuChecks();
+            SaveSettings(false);
+        }
+
+        private void SetVolumePercent(int percent)
+        {
+            int previous = settings.VolumePercent;
+            try
+            {
+                settings.VolumePercent = percent;
+                if (sound != null) sound.SetVolume(percent);
+                // Audition the new level right away.
+                if (settings.SoundEnabled) PlayCue(SoundFeedback.Cue.Happy);
+            }
+            catch { settings.VolumePercent = previous; throw; }
             RefreshMenuChecks();
             SaveSettings(false);
         }
